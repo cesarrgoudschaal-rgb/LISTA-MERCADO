@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdulería - Lista de Compra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Lista de Compra</h1>
+            
+            <div class="preset-selector">
+                <select id="selectPreset">
+                    <!-- Se rellena dinámicamente -->
+                </select>
+                <button id="btnNewPreset" class="btn btn-secondary">➕ Nuevo</button>
+            </div>
+
+            <div class="header-actions">
+                <button id="btnAddItem" class="btn btn-primary">➕ Agregar Item</button>
+                <button id="btnGenerateList" class="btn btn-success">📝 Generar Lista</button>
+                <button id="btnReset" class="btn btn-warning">🔄 Reset</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="categoriesContainer" class="categories-container">
+                <!-- Se rellena dinámicamente -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para crear nuevo preset -->
+    <div id="modalNewPreset" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Nuevo Preset</h2>
+                <button class="modal-close" id="btnClosePresetModal">&times;</button>
+            </div>
+            
+            <form id="formNewPreset" class="form">
+                <div class="form-group">
+                    <label for="presetName">Nombre del Preset</label>
+                    <input type="text" id="presetName" placeholder="Ej: Mi Lista Semanal" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Crear</button>
+                    <button type="button" class="btn btn-secondary btn-block" id="btnCancelPresetForm">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar item -->
+    <div id="modalAddItem" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Agregar Nuevo Item</h2>
+                <button class="modal-close" id="btnCloseModal">&times;</button>
+            </div>
+            
+            <form id="formAddItem" class="form">
+                <div class="form-group">
+                    <label for="itemName">Nombre del Producto</label>
+                    <input type="text" id="itemName" placeholder="Ej: Tomate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemCategory">Categoría</label>
+                    <select id="itemCategory" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="FRUTAS">FRUTAS</option>
+                        <option value="VERDURAS">VERDURAS</option>
+                        <option value="HOJAS">HOJAS</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemUnit">Unidad de Medida</label>
+                    <select id="itemUnit" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="CAJA">CAJA</option>
+                        <option value="CAJON">CAJON</option>
+                        <option value="PLANCHA">PLANCHA</option>
+                        <option value="ATADO">ATADO</option>
+                        <option value="PAQUETE">PAQUETE</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Agregar</button>
+                    <button type="button" class="btn btn-secondary btn-block" id="btnCancelForm">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para mostrar lista generada -->
+    <div id="modalGeneratedList" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Lista de Compra</h2>
+                <button class="modal-close" id="btnCloseListModal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <pre id="generatedListText"></pre>
+            </div>
+
+            <div class="form-actions">
+                <button id="btnCopyList" class="btn btn-success btn-block">📋 Copiar Lista</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="classes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
